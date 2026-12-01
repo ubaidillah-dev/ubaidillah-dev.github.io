@@ -212,7 +212,8 @@ h1{margin:0;font-weight:800;font-size:clamp(2.2rem,4.6vw,3.7rem);line-height:1.0
 .bighead{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:center;margin-bottom:6px}
 .inmedal{width:120px;height:120px}
 .infin{width:min(300px,80%);height:180px;margin:-16px auto 6px}
-#gl3{position:fixed;inset:0;width:100vw;height:100vh;z-index:5;pointer-events:none}
+#gl3{display:none}
+.v3d>canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block}
 .top{z-index:9}
 .gl{position:absolute;inset:-26% -30% -20%;width:160%;height:146%;z-index:0;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity 1s ease}
 .gl.on{opacity:1}.gl:active{cursor:grabbing}
@@ -1065,28 +1066,33 @@ try{
     el.addEventListener('pointerup',()=>{if(drag&&drag.m<6){v.poke();kick()}drag=null});
     el.addEventListener('pointerenter',()=>{v.hover=1;kick()});el.addEventListener('pointerleave',()=>v.hover=0);
     el.tabIndex=0;el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();v.poke();kick()}});
+    v.c2=document.createElement('canvas');v.c2.setAttribute('aria-hidden','true');el.appendChild(v.c2);v.x2=v.c2.getContext('2d');
     return v;
   });
 
-  const fit=()=>{r.setSize(innerWidth,innerHeight,false)};
+  /* each view is drawn into its own 2D canvas inside the page, so it scrolls with the content instead of lagging behind a fixed overlay */
+  let RW=1,RH=1;
+  const fit=()=>{RW=1;RH=1;views.forEach(v=>{RW=Math.max(RW,Math.ceil(v.el.clientWidth));RH=Math.max(RH,Math.ceil(v.el.clientHeight))});r.setSize(RW,RH,false)};
   addEventListener('resize',()=>{fit();kick()});fit();
   const clock=new T.Clock();let live=0,raf=0;
   const draw=()=>{
-    const dt=Math.min(clock.getDelta(),.05);const H=innerHeight,W=innerWidth;
-    r.setScissor(0,0,W,H);r.clear();
+    const dt=Math.min(clock.getDelta(),.05);const H=innerHeight,W=innerWidth,pad=H*.6,pr=r.getPixelRatio();
     let any=false;
     views.forEach(v=>{
       const b=v.el.getBoundingClientRect();
-      if(b.bottom<0||b.top>H||b.right<0||b.left>W||b.width<2){return}
+      if(b.bottom<-pad||b.top>H+pad||b.right<0||b.left>W||b.width<2){return}
+      if(b.width>RW+1||b.height>RH+1)fit();
       any=true;
       if(!calm){v.time+=dt;v.tick(v.time)}else if(!v.done){v.time=6;v.tick(6);v.done=1}
       v.vy*=.94;v.ry+=v.vy;v.rx*=.96;
       v.holder.rotation.set(v.rx,v.ry+(v.hover?Math.sin(v.time*2)*.05:0),0);
       v.cam.aspect=b.width/b.height;v.cam.updateProjectionMatrix();
       const vf=v.cam.fov*Math.PI/360,hf=Math.atan(Math.tan(vf)*v.cam.aspect);v.cam.position.set(0,0,v.R/Math.sin(Math.min(vf,hf))*1.05);v.cam.lookAt(0,0,0);
-      const y=H-b.bottom;
-      r.setViewport(b.left,y,b.width,b.height);r.setScissor(b.left,y,b.width,b.height);
+      const w=b.width,h=b.height,cw=Math.round(w*pr),ch=Math.round(h*pr);
+      if(v.c2.width!==cw||v.c2.height!==ch){v.c2.width=cw;v.c2.height=ch}
+      r.setViewport(0,0,w,h);r.setScissor(0,0,w,h);r.clear();
       r.render(v.scene,v.cam);
+      v.x2.clearRect(0,0,cw,ch);v.x2.drawImage(cv,0,cv.height-ch,cw,ch,0,0,cw,ch);
     });
     return any;
   };
