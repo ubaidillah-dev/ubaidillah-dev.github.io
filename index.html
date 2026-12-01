@@ -98,6 +98,13 @@ html .top.is-float{background:transparent!important;border-bottom-color:transpar
  #do{scroll-margin-top:var(--hh,64px)}
  .facts{margin-bottom:8px}
 }
+
+/* Phones: chips around the photo never collide with the "Full Graduate" badge */
+@media(max-width:600px){
+ .stage .o1{left:-3%;top:4%}.stage .o2{right:-3%;left:auto;top:18%}.stage .o4{left:-3%;top:42%}.stage .o3{right:-3%;left:auto;top:56%;bottom:auto}
+ .stage .badge{left:0;right:0;margin-inline:auto;width:max-content;max-width:calc(100% + 24px);bottom:-6%;white-space:nowrap;padding:8px 14px 8px 8px}
+ .badge small{font-size:12px}
+}
 </style>
 <style>
 /* VOICE occasion: a modern, confident personal brand for an AI engineer who teaches
