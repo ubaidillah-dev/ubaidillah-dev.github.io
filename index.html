@@ -28,7 +28,9 @@
 /* Design pass (ui-ux-pro-max): pairing "Developer Mono" = IBM Plex Sans + JetBrains Mono.
    Removed generic-AI tells: gradient text, glow blobs/orbs, frosted glass, rainbow underline bars,
    accent stripes on cards, shine sweeps, oversized radii and floaty hover lifts. */
-:root{--shadow:0 1px 2px rgb(0 0 0/.06),0 4px 14px -8px rgb(0 0 0/.18)!important;--shadow-lg:0 1px 2px rgb(0 0 0/.08),0 12px 28px -14px rgb(0 0 0/.28)!important}
+:root{--shadow:0 1px 2px rgb(11 27 51/.07),0 2px 6px -2px rgb(11 27 51/.08),0 14px 30px -16px rgb(11 27 51/.24)!important;--shadow-lg:0 1px 2px rgb(11 27 51/.08),0 4px 10px -4px rgb(11 27 51/.1),0 24px 44px -22px rgb(11 27 51/.32)!important}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--shadow:0 1px 2px rgb(0 0 0/.06),0 4px 14px -8px rgb(0 0 0/.18)!important;--shadow-lg:0 1px 2px rgb(0 0 0/.08),0 12px 28px -14px rgb(0 0 0/.28)!important}}
+:root[data-theme=dark]{--shadow:0 1px 2px rgb(0 0 0/.06),0 4px 14px -8px rgb(0 0 0/.18)!important;--shadow-lg:0 1px 2px rgb(0 0 0/.08),0 12px 28px -14px rgb(0 0 0/.28)!important}
 body,:lang(zh) body{font-family:"IBM Plex Sans",system-ui,sans-serif!important;font-weight:400}
 h1,h2,h3,h4,.brand b,.logo,.cblock h4,.ch,.flow b,.case summary b,.tl h3,.pl h3,.big h3,.tbody h3{font-family:"IBM Plex Sans",system-ui,sans-serif!important}
 h1{font-weight:700!important;letter-spacing:-.025em!important}
@@ -156,10 +158,10 @@ html .top.is-float{background:transparent!important;border-bottom-color:transpar
    COLOUR navy hero in both themes; sky blue (AI), teal (data), gold (teaching) - same palette as his LinkedIn banner
    TYPE Sora 700-800 for headings and figures, Plus Jakarta Sans for text
    LAYOUT laptop: copy left, portrait right; facts overlap the hero; phone: stacked */
-:root{--paper:#F5F8FC;--surface:#fff;--sunk:#EAF0F7;--ink:#0B1B33;--muted:#4A5872;--line:#DCE4EF;--ai:#1A64D1;--ai-soft:#E3EEFF;--mat:#0C776B;--mat-soft:#DCF4EF;--eng:#8F5E00;--eng-soft:#FFF2D1;--gold:#F5B400;--on:#fff;--shadow:0 1px 2px rgb(11 27 51/.05),0 14px 34px -16px rgb(11 27 51/.22);--shadow-lg:0 2px 4px rgb(11 27 51/.05),0 26px 50px -22px rgb(11 27 51/.3);--h1:#061631;--h2:#0B2A57;--h3:#103C73;--sink:#F3F8FF;--smuted:#C3D5EC;--chip:rgb(255 255 255/.09);--chipb:rgb(124 196 255/.35);--glowA:#4FB3FF;--glowB:#FFD166;color-scheme:light}
+:root{--paper:#EAF0F7;--surface:#fff;--sunk:#E1E9F3;--ink:#0B1B33;--muted:#44526B;--line:#D2DCE9;--ai:#1A5FD0;--ai-soft:#D9E7FF;--mat:#0A7367;--mat-soft:#CDEFE7;--eng:#8A5A00;--eng-soft:#FFEBBE;--gold:#F2AE00;--on:#fff;--shadow:0 1px 2px rgb(11 27 51/.05),0 14px 34px -16px rgb(11 27 51/.22);--shadow-lg:0 2px 4px rgb(11 27 51/.05),0 26px 50px -22px rgb(11 27 51/.3);--h1:#061631;--h2:#0B2A57;--h3:#103C73;--sink:#F3F8FF;--smuted:#C3D5EC;--chip:rgb(255 255 255/.09);--chipb:rgb(124 196 255/.35);--glowA:#4FB3FF;--glowB:#FFD166;color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--on-ai:#06172F;--paper:#060E1C;--surface:#0D1A2E;--sunk:#13233B;--ink:#E8F0FB;--muted:#A3B4CC;--line:#1D3050;--ai:#7CB8FF;--ai-soft:#11284A;--mat:#3FD8C5;--mat-soft:#0B2D2D;--eng:#FFD166;--eng-soft:#2E250C;--gold:#FFD166;--on:#06101F;--shadow:0 1px 2px rgb(0 0 0/.5),0 16px 36px -16px rgb(0 0 0/.8);--shadow-lg:0 2px 4px rgb(0 0 0/.5),0 28px 54px -22px rgb(0 0 0/.9);--h1:#030B1A;--h2:#08203F;--h3:#0D3062;color-scheme:dark}}
 :root[data-theme=dark]{--on-ai:#06172F;--paper:#060E1C;--surface:#0D1A2E;--sunk:#13233B;--ink:#E8F0FB;--muted:#A3B4CC;--line:#1D3050;--ai:#7CB8FF;--ai-soft:#11284A;--mat:#3FD8C5;--mat-soft:#0B2D2D;--eng:#FFD166;--eng-soft:#2E250C;--gold:#FFD166;--on:#06101F;--shadow:0 1px 2px rgb(0 0 0/.5),0 16px 36px -16px rgb(0 0 0/.8);--shadow-lg:0 2px 4px rgb(0 0 0/.5),0 28px 54px -22px rgb(0 0 0/.9);--h1:#030B1A;--h2:#08203F;--h3:#0D3062;color-scheme:dark}
-:root[data-theme=light]{--paper:#F5F8FC;--surface:#fff;--sunk:#EAF0F7;--ink:#0B1B33;--muted:#4A5872;--line:#DCE4EF;--ai:#1A64D1;--ai-soft:#E3EEFF;--mat:#0C776B;--mat-soft:#DCF4EF;--eng:#8F5E00;--eng-soft:#FFF2D1;--gold:#F5B400;--on:#fff;--shadow:0 1px 2px rgb(11 27 51/.05),0 14px 34px -16px rgb(11 27 51/.22);--shadow-lg:0 2px 4px rgb(11 27 51/.05),0 26px 50px -22px rgb(11 27 51/.3);--h1:#061631;--h2:#0B2A57;--h3:#103C73;--sink:#F3F8FF;--smuted:#C3D5EC;--chip:rgb(255 255 255/.09);--chipb:rgb(124 196 255/.35);--glowA:#4FB3FF;--glowB:#FFD166;color-scheme:light}
+:root[data-theme=light]{--paper:#EAF0F7;--surface:#fff;--sunk:#E1E9F3;--ink:#0B1B33;--muted:#44526B;--line:#D2DCE9;--ai:#1A5FD0;--ai-soft:#D9E7FF;--mat:#0A7367;--mat-soft:#CDEFE7;--eng:#8A5A00;--eng-soft:#FFEBBE;--gold:#F2AE00;--on:#fff;--shadow:0 1px 2px rgb(11 27 51/.05),0 14px 34px -16px rgb(11 27 51/.22);--shadow-lg:0 2px 4px rgb(11 27 51/.05),0 26px 50px -22px rgb(11 27 51/.3);--h1:#061631;--h2:#0B2A57;--h3:#103C73;--sink:#F3F8FF;--smuted:#C3D5EC;--chip:rgb(255 255 255/.09);--chipb:rgb(124 196 255/.35);--glowA:#4FB3FF;--glowB:#FFD166;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 h1,h2,h3,.facts b,.brand b,.mv,.logo{font-family:"Sora","Plus Jakarta Sans",sans-serif}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
@@ -555,7 +557,7 @@ a,button,select,summary,label{touch-action:manipulation}
 .hint{bottom:-54px}
 @media(min-width:861px){.stage .wrap{padding-bottom:clamp(112px,12vw,140px)}}
 /* web track + used-in links */
-:root{--web:#5B45C9;--web-soft:#EEEAFF}
+:root{--web:#5640C8;--web-soft:#E3DCFF}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--web:#B3A4FF;--web-soft:#1F1A3F}}
 :root[data-theme=dark]{--web:#B3A4FF;--web-soft:#1F1A3F}
 .track.web{--c:var(--web);--soft:var(--web-soft)}
