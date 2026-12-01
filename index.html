@@ -855,7 +855,7 @@ try{
   const T=THREE;
   const r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
   r.setPixelRatio(Math.min(devicePixelRatio||1,2));
-  r.setScissorTest(true);
+  r.setScissorTest(true);r.setClearColor(0x000000,0);
   const C={ai:'#3B82F6',sky:'#7CC4FF',mat:'#14B8A6',gold:'#F5B400',navy:'#0B2A57',white:'#F4F7FB',green:'#22C55E',red:'#EF4444',orange:'#F59E0B',soil:'#8B5E34'};
   const M=(c,o={})=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.45,metalness:.15},o));
   const box=(w,h,d,c,o)=>new T.Mesh(new T.BoxGeometry(w,h,d),M(c,o));
