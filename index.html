@@ -372,17 +372,38 @@ a.cc:hover{transform:translateY(-3px);border-color:var(--ai)}
 .stamp:hover .stip,.stamp:focus-visible .stip{opacity:1}
 @media(max-width:600px){.stamp{width:84px;height:84px}}
 
-.lang{position:relative;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 10px 0 12px;margin-left:6px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
-.lang svg{width:17px;height:17px;flex:none}
-.lang select{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:inherit;font:inherit;font-weight:800;font-size:14px;padding:0 14px 0 0;cursor:pointer;outline:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:right 5px center,right 0 center;background-size:5px 5px;background-repeat:no-repeat}
-.lang select option{color:#0B1B33;background:#fff}
-.lang:focus-within{outline:3px solid var(--ai);outline-offset:2px}
+.lang{position:relative;margin-left:6px}
+.lbtn{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 12px 0 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:800;font-size:14px;cursor:pointer;transition:background-color .2s,border-color .2s,box-shadow .2s}
+.lbtn:hover{border-color:color-mix(in srgb,var(--ai) 45%,var(--line))}
+.lbtn svg{width:17px;height:17px;flex:none}
+.lbtn .lchev{width:14px;height:14px;opacity:.7;transition:transform .25s}
+.lbtn[aria-expanded=true]{border-color:var(--ai);box-shadow:0 0 0 4px color-mix(in srgb,var(--ai) 18%,transparent)}
+.lbtn[aria-expanded=true] .lchev{transform:rotate(180deg)}
+.lbtn:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
+.lmenu{position:absolute;top:calc(100% + 10px);right:0;z-index:20;min-width:236px;margin:0;padding:6px;list-style:none;border-radius:18px;background:var(--surface);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);box-shadow:0 22px 48px -18px rgba(8,20,45,.45),0 2px 8px rgba(8,20,45,.08);transform-origin:top right;opacity:0;visibility:hidden;transform:translateY(-6px) scale(.96);transition:opacity .18s,transform .22s cubic-bezier(.2,.8,.2,1),visibility .18s}
+.lmenu.on{opacity:1;visibility:visible;transform:none;transition:opacity .18s,transform .22s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.lmenu:focus{outline:none}
+.lmenu li{display:grid;grid-template-columns:36px 1fr 18px;align-items:center;gap:11px;padding:9px 10px;border-radius:13px;cursor:pointer;color:var(--ink);transition:background-color .15s}
+.lmenu li:hover,.lmenu li.hot{background:var(--sunk)}
+.lmenu li[aria-selected=true]{background:color-mix(in srgb,var(--ai) 13%,transparent)}
+.lbadge{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--sunk);font-weight:800;font-size:12.5px;letter-spacing:.02em;color:var(--ink)}
+.lmenu li[aria-selected=true] .lbadge{background:var(--ai);color:#fff}
+.lname{display:grid;line-height:1.2}
+.lname b{font-size:14.5px}
+.lname small{font-size:12px;color:var(--muted);font-weight:600}
+.lok{width:18px;height:18px;color:var(--ai);opacity:0;transform:scale(.6);transition:opacity .2s,transform .2s}
+.lmenu li[aria-selected=true] .lok{opacity:1;transform:none}
+.top.is-float:not(.is-mini) .wrap{overflow:visible}
+@media(prefers-reduced-motion:reduce){.lmenu,.lbtn .lchev,.lok{transition:none}}
 :lang(zh) body{font-family:"Plus Jakarta Sans","PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}
 :lang(zh) h1,:lang(zh) h2,:lang(zh) h3{letter-spacing:0;word-break:normal;line-break:strict}
 .brand b{white-space:nowrap}
 .mlang{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px;padding-top:10px;border-top:1px solid var(--line)}
-.mlang button{border:1px solid var(--line);background:var(--sunk);color:var(--ink);font:inherit;font-weight:800;padding:11px;border-radius:12px;cursor:pointer}
-.mlang button[aria-pressed=true]{background:var(--ai);border-color:var(--ai);color:#fff}
+.mlang button{display:flex;flex-direction:column;align-items:center;gap:7px;border:0;background:var(--sunk);color:var(--ink);font:inherit;font-weight:800;font-size:13px;padding:12px 6px;border-radius:16px;cursor:pointer;transition:background-color .2s,transform .1s}
+.mlang button:active{transform:scale(.97)}
+.mlang .lbadge{background:var(--surface)}
+.mlang button[aria-pressed=true]{background:color-mix(in srgb,var(--ai) 14%,transparent);color:var(--ink)}
+.mlang button[aria-pressed=true] .lbadge{background:var(--ai);color:#fff}
 @media(max-width:560px){.top .lang{display:none}.brand b{font-size:15px}.brand{gap:8px;min-width:0}.brand b{overflow:hidden;text-overflow:ellipsis}}
 @media(max-width:340px){.brand b{font-size:13.5px}}
 
@@ -491,14 +512,14 @@ a,button,select,summary,label{touch-action:manipulation}
   <a class="brand" href="#top"><span class="logo" aria-hidden="true"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7CC4FF"/><stop offset="1" stop-color="#FFD166"/></linearGradient></defs><path d="M12 11v10a8 8 0 0 0 16 0V11" fill="none" stroke="url(#lg)" stroke-width="3.6" stroke-linecap="round"/><path d="M12 11L20 19.5L28 11" fill="none" stroke="#7CC4FF" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="11" r="3" fill="#7CC4FF"/><circle cx="28" cy="11" r="3" fill="#FFD166"/><circle cx="20" cy="19.5" r="2.2" fill="#fff"/></svg></span><b>Muh. Ubaidillah Rosyid</b></a>
   <nav class="menu" aria-label="Sections">
     <a href="#do">What I do</a><a href="#projects">Projects</a><a href="#journey">Journey</a><a href="#certs">Certifications</a><a href="#contact">Contact</a>
-    <label class="lang" title="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.8 3.8 5.8 3.8 9s-1.3 6.2-3.8 9c-2.5-2.8-3.8-5.8-3.8-9S9.5 5.8 12 3z"/></svg><select id="lang" aria-label="Language"><option value="en">EN</option><option value="id">ID</option><option value="zh">中文</option></select></label>
+    <div class="lang" id="langbox"><button type="button" class="lbtn" id="lbtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="lmenu" aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.8 3.8 5.8 3.8 9s-1.3 6.2-3.8 9c-2.5-2.8-3.8-5.8-3.8-9S9.5 5.8 12 3z"/></svg><span id="lcode">EN</span><svg class="lchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul class="lmenu" id="lmenu" role="listbox" aria-label="Language" tabindex="-1"><li role="option" id="lo-en" data-l="en" aria-selected="false"><span class="lbadge">EN</span><span class="lname"><b>English</b><small>Default</small></span><svg class="lok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></li><li role="option" id="lo-id" data-l="id" aria-selected="false"><span class="lbadge">ID</span><span class="lname"><b>Bahasa Indonesia</b><small>Indonesian</small></span><svg class="lok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></li><li role="option" id="lo-zh" data-l="zh" aria-selected="false"><span class="lbadge">中</span><span class="lname"><b>中文</b><small>Chinese (Simplified)</small></span><svg class="lok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></li></ul><select id="lang" hidden tabindex="-1" aria-hidden="true"><option value="en">EN</option><option value="id">ID</option><option value="zh">中文</option></select></div>
     <button class="tbtn" id="theme" type="button" aria-label="Switch light or dark" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
     <button class="mbtn" id="mbtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </nav>
 </div></header>
 <nav class="mnav" id="mnav" aria-label="Sections (mobile)" hidden>
   <a href="#do">What I do</a><a href="#projects">Projects</a><a href="#journey">Journey</a><a href="#certs">Certifications</a><a href="#contact">Contact</a><a href="cv.pdf" data-cv target="_blank" rel="noopener">Download CV (PDF)</a>
-  <div class="mlang" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="id">ID</button><button type="button" data-l="zh">中文</button></div>
+  <div class="mlang" role="group" aria-label="Language"><button type="button" data-l="en"><span class="lbadge">EN</span><b>English</b></button><button type="button" data-l="id"><span class="lbadge">ID</span><b>Indonesia</b></button><button type="button" data-l="zh"><span class="lbadge">中</span><b>中文</b></button></div>
 </nav>
 
 <main id="top">
@@ -1044,7 +1065,7 @@ function trp(k){if(LANG==='en')return k;let m;
 function tr(k){const i=LI[LANG];if(i<0)return k;const d=DICT[k];return d?d[i]:trp(k)}
 const ORIG=new WeakMap(),LAST=new WeakMap();
 function applyLang(l){LANG=LI[l]!==undefined?l:'en';document.documentElement.lang=LANG==='zh'?'zh-CN':LANG;
-  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;return !p||/^(SCRIPT|STYLE|NOSCRIPT|OPTION)$/.test(p.tagName)||p.closest('svg')||!n.nodeValue.trim()?2:1}});
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;return !p||/^(SCRIPT|STYLE|NOSCRIPT|OPTION)$/.test(p.tagName)||p.closest('svg,.lang,.mlang')||!n.nodeValue.trim()?2:1}});
   let n;while(n=w.nextNode()){let o=ORIG.get(n);const cur=n.nodeValue.trim();if(o===undefined||LAST.get(n)!==cur){o=REV[cur]||cur;ORIG.set(n,o)}
     const t=tr(o);if(t!==cur)n.nodeValue=n.nodeValue.replace(cur,t);LAST.set(n,t)}
   document.querySelectorAll('.tog[data-show]').forEach(e=>e.dataset.show=tr('Show'));
@@ -1058,6 +1079,20 @@ if(!L0){const nl=(navigator.language||'en').toLowerCase();L0=nl.startsWith('id')
 lsel.value=L0;applyLang(L0);
 document.querySelectorAll('.mlang button').forEach(b=>b.addEventListener('click',()=>{applyLang(b.dataset.l);try{localStorage.setItem('lang',b.dataset.l)}catch(e){}}));
 lsel.addEventListener('change',()=>{applyLang(lsel.value);try{localStorage.setItem('lang',lsel.value)}catch(e){}});
+{const btn=document.getElementById('lbtn'),menu=document.getElementById('lmenu'),code=document.getElementById('lcode'),opts=[...menu.querySelectorAll('li')];let hot=0;
+ const CODES={en:'EN',id:'ID',zh:'中文'};
+ const sync=()=>{const l=lsel.value;code.textContent=CODES[l]||'EN';opts.forEach(o=>o.setAttribute('aria-selected',String(o.dataset.l===l)));btn.setAttribute('aria-label','Language: '+(opts.find(o=>o.dataset.l===l)?.querySelector('b').textContent||''))};
+ const mark=i=>{hot=(i+opts.length)%opts.length;opts.forEach((o,k)=>o.classList.toggle('hot',k===hot));menu.setAttribute('aria-activedescendant',opts[hot].id)};
+ const open=()=>{menu.classList.add('on');btn.setAttribute('aria-expanded','true');mark(Math.max(0,opts.findIndex(o=>o.dataset.l===lsel.value)));requestAnimationFrame(()=>menu.focus({preventScroll:true}))};
+ const close=(f)=>{menu.classList.remove('on');btn.setAttribute('aria-expanded','false');opts.forEach(o=>o.classList.remove('hot'));if(f)btn.focus({preventScroll:true})};
+ const pick=l=>{if(l!==lsel.value){lsel.value=l;lsel.dispatchEvent(new Event('change'))}sync();close(true)};
+ btn.addEventListener('click',e=>{e.stopPropagation();menu.classList.contains('on')?close():open()});
+ btn.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();open()}});
+ opts.forEach((o,i)=>{o.addEventListener('click',e=>{e.stopPropagation();pick(o.dataset.l)});o.addEventListener('mousemove',()=>mark(i))});
+ menu.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();mark(hot+1)}else if(e.key==='ArrowUp'){e.preventDefault();mark(hot-1)}else if(e.key==='Home'){e.preventDefault();mark(0)}else if(e.key==='End'){e.preventDefault();mark(opts.length-1)}else if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(opts[hot].dataset.l)}else if(e.key==='Escape'||e.key==='Tab'){if(e.key==='Escape')e.preventDefault();close(e.key==='Escape')}});
+ document.addEventListener('click',e=>{if(!e.target.closest('#langbox'))close()});
+ addEventListener('scroll',()=>{if(menu.classList.contains('on'))close()},{passive:true});
+ addEventListener('langchange',sync);sync();}
 }
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
