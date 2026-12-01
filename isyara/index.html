@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ISYARA · Demo penerjemah BISINDO</title>
+<meta name="description" content="Demo ISYARA: avatar 3D yang menerjemahkan ucapan petugas loket ke Bahasa Isyarat Indonesia (BISINDO).">
+<style>
+:root{--bg:#EDF1F0;--card:#fff;--ink:#14201D;--muted:#4D5B57;--brand:#0F7A63;--line:#D5DEDB}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);display:grid;place-items:center;min-height:100vh;padding:24px}
+main{max-width:640px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:0 18px 40px -24px rgb(20 32 29/.35)}
+.logo{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.logo span{width:44px;height:44px;border-radius:12px;background:var(--brand);display:grid;place-items:center;color:#fff;font-size:22px}
+h1{margin:0;font-size:28px;letter-spacing:.04em}
+p{color:var(--muted);margin:.4em 0 1em}
+ol{padding-left:1.2em;color:var(--muted)}ol li{margin:.35em 0}
+b{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none;margin-top:8px}
+.btn:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+.note{font-size:14px;border-top:1px solid var(--line);padding-top:14px;margin-top:22px}
+</style>
+</head>
+<body>
+<main>
+  <div class="logo"><span aria-hidden="true">✋</span><h1>ISYARA</h1></div>
+  <p>Avatar 3D yang menerjemahkan ucapan petugas loket ke <b>Bahasa Isyarat Indonesia (BISINDO)</b>, dan membacakan isyarat warga Tuli untuk petugas. Prototipe untuk Krenova Kabupaten Batang.</p>
+  <ol>
+    <li>Buka <b>bagian petugas</b>, lalu buat akun admin demo. Akun hanya tersimpan di browser Anda.</li>
+    <li>Tekan <b>"Buka layar warga Tuli"</b>. Layar warga terbuka di jendela baru.</li>
+    <li>Tekan <b>"Jalankan skenario demo pembuatan KTP"</b>, atau bicara dan ketik kalimat sendiri.</li>
+  </ol>
+  <a class="btn" href="ISYARA-petugas.html">Buka bagian petugas →</a>
+  <p class="note">Paling baik dibuka di Google Chrome atau Microsoft Edge di laptop. Mikrofon dan kamera hanya dipakai jika Anda mengizinkannya, dan tidak ada data yang dikirim ke server.</p>
+</main>
+</body>
+</html>
