@@ -1196,9 +1196,9 @@ if(window.gsap&&window.ScrollTrigger){
 gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ignoreMobileResize:true});
 /* only pin the project slider when a whole card fits on screen; otherwise stack the cards */
-const needH=(()=>{const hp=document.querySelector('#projects .hpin');if(!hp)return 0;const had=root.classList.contains('fx-h');root.classList.add('fx-h');let n=0;[...hp.children].forEach(c=>{const s=getComputedStyle(c);n+=c.getBoundingClientRect().height+parseFloat(s.marginTop)+parseFloat(s.marginBottom)});if(!had)root.classList.remove('fx-h');return Math.ceil(n+(hdr?hdr.offsetHeight:64)+48)})();
-const mm=gsap.matchMedia();
-mm.add({desk:'(min-width:861px)',mob:'(max-width:860px)',tall:'(min-height:'+needH+'px)',ok:'(prefers-reduced-motion: no-preference)'},ctx=>{
+const calcNeed=()=>{const hp=document.querySelector('#projects .hpin');if(!hp)return 0;const had=root.classList.contains('fx-h');root.classList.add('fx-h');let n=0;[...hp.children].forEach(c=>{const s=getComputedStyle(c);n+=c.getBoundingClientRect().height+parseFloat(s.marginTop)+parseFloat(s.marginBottom)});if(!had)root.classList.remove('fx-h');return Math.ceil(n+(hdr?hdr.offsetHeight:64)+48)};
+let needH=calcNeed(),mm=gsap.matchMedia();
+const setupMM=()=>mm.add({desk:'(min-width:861px)',mob:'(max-width:860px)',tall:'(min-height:'+needH+'px)',ok:'(prefers-reduced-motion: no-preference)'},ctx=>{
   const {desk,tall,ok}=ctx.conditions;if(!ok)return;
   document.querySelectorAll('#do .rv,#projects .hpin .rv').forEach(e=>e.classList.add('in'));
   /* 1. Parallax: background 0.3x, middle layer, text and photo 1.0x */
@@ -1228,6 +1228,11 @@ mm.add({desk:'(min-width:861px)',mob:'(max-width:860px)',tall:'(min-height:'+nee
   }
   return()=>{root._hst=null;root.classList.remove('fx-pin','fx-h');tr.forEach(t=>{t.removeAttribute('aria-hidden')});gsap.set(tr,{clearProps:'all'});setH(0)};
 });
+setupMM();
+/* re-measure once fonts/images settle and whenever the window size changes, so a card never gets cut off */
+const reNeed=()=>{const n=calcNeed();if(Math.abs(n-needH)>8){needH=n;mm.revert();mm=gsap.matchMedia();setupMM();ScrollTrigger.refresh()}};
+addEventListener('load',reNeed);if(document.fonts)document.fonts.ready.then(reNeed);
+{let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(reNeed,250)})}
 /* Phones: "What I do" = swipe carousel + tappable tabs (no scroll-jacking) */
 (()=>{const box=document.querySelector('#do .tracks'),tabs=[...document.querySelectorAll('#do .steps li')],cards=[...document.querySelectorAll('#do .track')];if(!box||!tabs.length)return;
  const mq=matchMedia('(max-width:860px)');let raf=0;
