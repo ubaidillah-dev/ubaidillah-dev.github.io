@@ -83,6 +83,21 @@ html .top.is-float{background:transparent!important;border-bottom-color:transpar
 .top.is-mini .wrap{overflow:visible;justify-content:center;align-items:center;padding-inline:0;background:transparent;border-color:transparent;box-shadow:none}
 .top.is-mini .brand:focus-visible .logo{outline:2px solid var(--ink);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.top .menu,.top .brand b{transition:none}}
+
+/* Phones: What I do as swipe carousel with tabs */
+@media(max-width:860px){
+ html:not(.fx-pin) #do .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:20px 0 6px;padding:0;list-style:none}
+ html:not(.fx-pin) #do .steps li{flex-direction:column;justify-content:flex-start;gap:6px;padding:10px 4px;font-size:12px;text-align:center;line-height:1.2;cursor:pointer;-webkit-tap-highlight-color:transparent;min-height:72px}
+ html:not(.fx-pin) #do .steps li:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
+ html:not(.fx-pin) #do .tracks{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(16px,4vw));padding:10px max(16px,4vw) 22px;scroll-padding-inline:max(16px,4vw);scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+ html:not(.fx-pin) #do .tracks::-webkit-scrollbar{display:none}
+ html:not(.fx-pin) #do .track{flex:0 0 min(86%,420px);scroll-snap-align:center;flex-direction:column}
+ html:not(.fx-pin) #do .track:hover{transform:none}
+ html:not(.fx-pin) #do .band{width:auto;min-height:0;height:120px}
+ html:not(.fx-pin) #do .rv{opacity:1;translate:none}
+ #do{scroll-margin-top:var(--hh,64px)}
+ .facts{margin-bottom:8px}
+}
 </style>
 <style>
 /* VOICE occasion: a modern, confident personal brand for an AI engineer who teaches
@@ -800,7 +815,7 @@ try{
   if(!window.THREE)throw 0;
   const T=THREE;
   const r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
-  r.setPixelRatio(Math.min(devicePixelRatio||1,2));
+  r.setPixelRatio(Math.min(devicePixelRatio||1,matchMedia('(pointer:coarse)').matches?1.5:2));
   const scene=new T.Scene(),cam=new T.PerspectiveCamera(40,1,.1,100);cam.position.set(0,0,8.4);
   const world=new T.Group();scene.add(world);
   // round sprite
@@ -875,7 +890,7 @@ try{
   if(!window.THREE||!slots.length)throw 0;
   const T=THREE;
   const r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
-  r.setPixelRatio(Math.min(devicePixelRatio||1,2));
+  r.setPixelRatio(Math.min(devicePixelRatio||1,matchMedia('(pointer:coarse)').matches?1.5:2));
   r.setScissorTest(true);r.setClearColor(0x000000,0);
   const C={ai:'#3B82F6',sky:'#7CC4FF',mat:'#14B8A6',gold:'#F5B400',navy:'#0B2A57',white:'#F4F7FB',green:'#22C55E',red:'#EF4444',orange:'#F59E0B',soil:'#8B5E34'};
   const M=(c,o={})=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.45,metalness:.15},o));
@@ -1135,12 +1150,12 @@ mm.add({desk:'(min-width:861px)',mob:'(max-width:860px)',tall:'(min-height:'+nee
   document.querySelectorAll('#do .rv,#projects .hpin .rv').forEach(e=>e.classList.add('in'));
   /* 1. Parallax: background 0.3x, middle layer, text and photo 1.0x */
   const stage=document.querySelector('.stage');
-  gsap.to('.plx',{y:()=>stage.offsetHeight*.7,ease:'none',scrollTrigger:{trigger:stage,start:'top top',end:'bottom top',scrub:true,invalidateOnRefresh:true}});
+  if(desk)gsap.to('.plx',{y:()=>stage.offsetHeight*.7,ease:'none',scrollTrigger:{trigger:stage,start:'top top',end:'bottom top',scrub:true,invalidateOnRefresh:true}});
   const gl=document.getElementById('gl');
   if(gl&&desk)gsap.to(gl,{y:()=>stage.offsetHeight*.3,ease:'none',scrollTrigger:{trigger:stage,start:'top top',end:'bottom top',scrub:true,invalidateOnRefresh:true}});
-  /* 2. Pinned section: hold "What I do", swap the three tracks one by one */
-  root.classList.add('fx-pin');
+  /* 2. Pinned section (desktop only): hold "What I do", swap the tracks one by one. Phones get a swipe carousel instead. */
   const tr=gsap.utils.toArray('#do .track'),st=gsap.utils.toArray('#do .steps li');
+  if(desk){root.classList.add('fx-pin');
   gsap.set(tr,{autoAlpha:0,y:60,scale:.96});gsap.set(tr[0],{autoAlpha:1,y:0,scale:1});
   const tl=gsap.timeline({defaults:{ease:'power2.inOut',duration:1}});
   tl.addLabel('c0',0).to({},{duration:.4});
@@ -1148,7 +1163,7 @@ mm.add({desk:'(min-width:861px)',mob:'(max-width:860px)',tall:'(min-height:'+nee
   tl.to('#do .sprogb i',{scaleX:1,ease:'none',duration:tl.duration()},0);
   ScrollTrigger.create({animation:tl,trigger:'#do .dopin',start:()=>'top '+(hdr?hdr.offsetHeight:64),end:()=>'+='+innerHeight*(tr.length-.4),pin:true,scrub:.6,anticipatePin:1,invalidateOnRefresh:true,
     snap:{snapTo:'labels',directional:false,duration:{min:.2,max:.6},delay:.12,ease:'power1.inOut'},
-    onUpdate:self=>{const n=Math.min(tr.length-1,Math.round(self.progress*(tr.length-1)));st.forEach((l,i)=>l.classList.toggle('on',i===n));tr.forEach((t,i)=>t.setAttribute('aria-hidden',String(i!==n)))}});
+    onUpdate:self=>{const n=Math.min(tr.length-1,Math.round(self.progress*(tr.length-1)));st.forEach((l,i)=>l.classList.toggle('on',i===n));tr.forEach((t,i)=>t.setAttribute('aria-hidden',String(i!==n)))}});}
   /* 3. Horizontal scroll: scroll down = cards slide sideways (desktop; phones swipe natively) */
   if(desk&&tall){
     root.classList.add('fx-h');
@@ -1158,8 +1173,21 @@ mm.add({desk:'(min-width:861px)',mob:'(max-width:860px)',tall:'(min-height:'+nee
     root._hpts=pts;root._hst=gsap.to(track,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#projects .hpin',start:()=>'top '+(hdr?hdr.offsetHeight:64),end:()=>'+='+dist(),pin:true,scrub:.6,anticipatePin:1,invalidateOnRefresh:true,
       snap:{snapTo:v=>{const p=pts();return p.reduce((a,b)=>Math.abs(b-v)<Math.abs(a-v)?b:a)},directional:false,duration:{min:.2,max:.6},delay:.12},onUpdate:self=>{const p=pts();let n=0;p.forEach((x,i)=>{if(Math.abs(x-self.progress)<Math.abs(p[n]-self.progress))n=i});hnow.textContent=String(n+1).padStart(2,'0');hfill.style.transform='scaleX('+Math.max(1/cards.length,self.progress)+')'}}}).scrollTrigger;
   }
-  return()=>{root._hst=null;root.classList.remove('fx-pin','fx-h');tr.forEach(t=>t.removeAttribute('aria-hidden'));setH(0)};
+  return()=>{root._hst=null;root.classList.remove('fx-pin','fx-h');tr.forEach(t=>{t.removeAttribute('aria-hidden')});gsap.set(tr,{clearProps:'all'});setH(0)};
 });
+/* Phones: "What I do" = swipe carousel + tappable tabs (no scroll-jacking) */
+(()=>{const box=document.querySelector('#do .tracks'),tabs=[...document.querySelectorAll('#do .steps li')],cards=[...document.querySelectorAll('#do .track')];if(!box||!tabs.length)return;
+ const mq=matchMedia('(max-width:860px)');let raf=0;
+ const cur=()=>{const mid=box.scrollLeft+box.clientWidth/2;let n=0,b=1e9;cards.forEach((c,i)=>{const d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<b){b=d;n=i}});return n};
+ const mark=n=>tabs.forEach((t,i)=>{t.classList.toggle('on',i===n);t.setAttribute('aria-selected',String(i===n))});
+ const setup=()=>{const on=mq.matches&&!root.classList.contains('fx-pin');const ol=tabs[0].parentElement;
+  if(on){ol.removeAttribute('aria-hidden');ol.setAttribute('role','tablist');ol.setAttribute('aria-label','What I do');tabs.forEach((t,i)=>{t.setAttribute('role','tab');t.tabIndex=0});cards.forEach(c=>c.classList.add('in'));mark(cur())}
+  else{ol.setAttribute('aria-hidden','true');ol.removeAttribute('role');tabs.forEach(t=>{t.removeAttribute('role');t.removeAttribute('tabindex');t.removeAttribute('aria-selected')})}};
+ const go=i=>{const c=cards[i];if(!c)return;box.scrollTo({left:c.offsetLeft-(box.clientWidth-c.offsetWidth)/2,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});mark(i)};
+ tabs.forEach((t,i)=>{t.addEventListener('click',()=>{if(mq.matches&&!root.classList.contains('fx-pin'))go(i)});t.addEventListener('keydown',e=>{if(!t.hasAttribute('role'))return;if(e.key==='Enter'||e.key===' '){e.preventDefault();go(i)}else if(e.key==='ArrowRight'){e.preventDefault();go(Math.min(cards.length-1,i+1));tabs[Math.min(cards.length-1,i+1)].focus()}else if(e.key==='ArrowLeft'){e.preventDefault();go(Math.max(0,i-1));tabs[Math.max(0,i-1)].focus()}})});
+ box.addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;if(mq.matches)mark(cur())})},{passive:true});
+ mq.addEventListener?mq.addEventListener('change',()=>setTimeout(setup,50)):mq.addListener(()=>setTimeout(setup,50));setup();
+})();
 addEventListener('langchange',()=>ScrollTrigger.refresh());
 addEventListener('load',()=>ScrollTrigger.refresh());
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>ScrollTrigger.refresh());
